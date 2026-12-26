@@ -143,7 +143,8 @@ footer a { display: inline-block; padding-block: 8px; }
   .ghost { padding-inline: 8px; font-size: 1rem; }
 }
 
-@media (max-width: 599px) and (max-height: 600px) {
+/* By width, not height: a height query would reflow the hero when the browser toolbar collapses. */
+@media (max-width: 380px) {
   .when { margin-top: 12px; }
   h1 { font-size: 2.9rem; }
   .lede { margin-top: 10px; font-size: 1rem; line-height: 1.4; }
