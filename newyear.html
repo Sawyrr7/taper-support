@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Taper · New Year Step-Down</title>
+<meta name="description" content="A step-down plan to cut back and quit, with the January 2027 New Year Step-Down challenge. 18+, subscription required.">
+<meta property="og:title" content="Taper · New Year Step-Down">
+<meta property="og:description" content="Cut back step by step, then quit. 18+, subscription required.">
+<meta property="og:image" content="https://sawyrr7.github.io/taper-support/newyear-plan.jpg">
+<meta name="theme-color" content="#041530">
+<link rel="icon" href="assets/favicon-32.png">
+<link rel="preload" href="assets/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Outfit; src: url(assets/outfit-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+/* Night is sampled from the top of the ad artwork, so the sky and the page are one surface. */
+:root {
+  --night: #041530;
+  --deep: #030e20;
+  --ink: #fff;
+  --mist: #d5dce8;
+  --quiet: #b3bfd1;
+  --line: rgb(255 255 255 / .15);
+  --peach: #ffc29e;
+  --teal: #72f0dd;
+  --coral: #ff7a62;
+  --coral-ink: #2a0d0a;
+  --focus: #9cc3ff;
+  --fill: linear-gradient(135deg, #ffa585 0%, #ff7a62 55%, #ff5f6d 100%);
+  --gutter: 20px;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--night); color: var(--mist);
+  font: 400 1.0625rem/1.5 Outfit, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, p, ul, figure { margin: 0; padding: 0; }
+h1, h2 { color: var(--ink); text-wrap: balance; }
+h2 { font-size: clamp(2.125rem, 1.6rem + 2.2vw, 3.25rem); font-weight: 700; line-height: 1.06; letter-spacing: -.025em; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--peach); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 6px; }
+.wrap { width: min(100% - 2 * var(--gutter), 1120px); margin-inline: auto; }
+
+/* Buttons */
+.cta, .ghost {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  border-radius: 999px; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.cta {
+  min-height: 60px; padding: 14px 28px; background: var(--fill); color: var(--coral-ink);
+  font-weight: 700; font-size: 1.1875rem; letter-spacing: -.005em;
+  box-shadow: 0 18px 40px -16px rgb(255 106 85 / .7), inset 0 1px 0 rgb(255 255 255 / .5);
+}
+.ghost {
+  min-height: 52px; padding: 12px 24px; border: 1px solid rgb(255 194 158 / .5); color: var(--peach); font-weight: 600;
+}
+.cta:focus-visible, .ghost:focus-visible { border-radius: 999px; }
+.cta:active, .ghost:active { transform: scale(.98); }
+@media (hover: hover) {
+  .cta:hover { box-shadow: 0 22px 50px -14px rgb(255 106 85 / .9), inset 0 1px 0 rgb(255 255 255 / .55); }
+  .ghost:hover { background-color: rgb(255 194 158 / .1); }
+}
+.terms { margin-top: 14px; font-size: .875rem; line-height: 1.45; color: var(--quiet); }
+.nb { white-space: nowrap; }
+.terms strong { color: var(--ink); font-weight: 600; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; isolation: isolate; }
+.brand { display: flex; align-items: center; gap: 10px; padding-top: 16px; color: var(--ink); font-weight: 750; font-size: 1.375rem; letter-spacing: -.015em; }
+.brand img { width: 36px; height: 36px; border-radius: 9px; }
+.when { margin-top: 20px; color: var(--teal); font-weight: 600; font-size: 1rem; }
+/* The headline steps down: every line is smaller and lighter than the one above it. */
+h1 { margin-top: 6px; font-size: clamp(3.1rem, 17.4vw, 4.5rem); line-height: 1; letter-spacing: -.04em; }
+h1 span { display: block; }
+h1 span:nth-child(1) { font-weight: 800; }
+h1 span:nth-child(2) { font-size: .8em; font-weight: 700; letter-spacing: -.035em; }
+h1 span:nth-child(3) { font-size: .64em; font-weight: 600; letter-spacing: -.03em; line-height: 1.12; color: var(--peach); }
+.lede { margin-top: 14px; text-wrap: balance; }
+.hero .cta { margin-top: 20px; }
+
+.stage { position: relative; padding: 132px 0 56px; }
+.dawn { position: absolute; z-index: -1; top: -150px; right: max(-40px, 50% - 370px); width: 640px; max-width: none; }
+.dawn img {
+  width: 100%;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 26%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 26%, #000 84%, transparent 100%);
+}
+.day { position: relative; width: min(100%, 330px); margin-inline: auto; }
+.day div { position: relative; overflow: hidden; border-radius: 21px; box-shadow: 0 30px 60px -24px rgb(1 6 18 / .9); }
+.day div::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1px solid rgb(255 255 255 / .3); }
+.day div + div { margin-top: 10px; }
+.day img { width: 100%; }
+figcaption { width: fit-content; margin: 14px auto 0; padding: 5px 14px; border-radius: 999px; background: rgb(4 21 48 / .78); font-size: .9375rem; color: var(--mist); }
+
+/* Challenge */
+.challenge { padding-block: 56px 72px; }
+.rules { list-style: none; margin-top: 28px; border-radius: 28px; background: linear-gradient(160deg, #1b3054 0%, #0f2243 55%, #0c1d3b 100%); box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 rgb(255 255 255 / .16), 0 40px 70px -40px #000; }
+.rules li { padding: 26px 24px; }
+.rules li + li { border-top: 1px solid var(--line); }
+.rules p { color: var(--ink); font-size: 1.1875rem; line-height: 1.35; font-weight: 500; text-wrap: pretty; }
+.rules p + p { margin-top: 6px; color: var(--mist); font-size: 1rem; font-weight: 400; }
+.mark { display: flex; align-items: center; gap: 7px; height: 34px; margin-bottom: 16px; }
+.mark i { width: 26px; min-width: 0; aspect-ratio: 1; border-radius: 50%; background: var(--coral); }
+.mark .log { background: var(--teal); }
+.mark .off { background: none; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .32); }
+.mark b { color: var(--peach); font-size: 2.125rem; line-height: 1; font-weight: 700; letter-spacing: -.03em; }
+.challenge .ghost { margin-top: 24px; }
+
+/* Craving */
+.craving { position: relative; background: var(--deep); overflow: hidden; }
+.craving .wrap { display: grid; gap: 44px; padding-block: 72px 0; }
+.craving .tools { margin-top: 18px; font-size: 1.375rem; line-height: 1.35; color: var(--ink); text-wrap: balance; }
+.craving .tools + p { margin-top: 10px; }
+.breathe { position: relative; justify-self: center; width: min(100%, 360px); overflow: hidden; border-radius: 26px; box-shadow: 0 30px 60px -24px rgb(1 6 18 / .9), 0 0 110px -10px rgb(70 160 170 / .35); }
+.breathe::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1px solid rgb(255 255 255 / .2); }
+.breathe img { width: 100%; }
+.private { margin-top: 12px; padding-block: 40px; border-top: 1px solid var(--line); }
+.private .big { color: var(--ink); font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.125rem); font-weight: 600; line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
+.private .big + p { margin-top: 8px; font-size: 1.125rem; }
+
+/* Close: the same dawn, mirrored, so the page ends where the ad began */
+.close { position: relative; isolation: isolate; overflow: hidden; padding-block: 76px 330px; text-align: center; background: var(--night); }
+.close h2 { max-width: 11em; margin-inline: auto; font-size: clamp(2.375rem, 1.5rem + 3.6vw, 4.25rem); }
+.close .cta { margin: 26px auto 0; }
+.close .terms { margin-inline: auto; text-wrap: balance; }
+.close h2 .nb { display: inline-block; white-space: normal; }
+.close .dawn { top: auto; bottom: -190px; right: auto; left: -40px; width: 640px; transform: scaleX(-1); }
+
+footer { position: relative; background: var(--deep); font-size: .9375rem; }
+footer .wrap { padding-block: 36px 44px; }
+footer p + p { margin-top: 14px; }
+footer a { display: inline-block; padding-block: 8px; }
+
+@media (max-width: 350px) {
+  .cta { padding-inline: 12px; font-size: 1.125rem; }
+  .ghost { padding-inline: 8px; font-size: 1rem; }
+}
+
+@media (max-width: 599px) and (max-height: 600px) {
+  .when { margin-top: 12px; }
+  h1 { font-size: 2.9rem; }
+  .lede { margin-top: 10px; font-size: 1rem; line-height: 1.4; }
+  .hero .cta { margin-top: 14px; }
+  .hero .terms { margin-top: 10px; }
+}
+
+@media (min-width: 600px) {
+  .dawn { width: max(640px, 100vw); right: calc(50% - 50vw); }
+  .close { padding-bottom: 370px; }
+  .close .dawn { width: max(640px, 100vw); left: 0; bottom: -30vw; }
+  .cta, .ghost { width: fit-content; min-width: 320px; }
+  .terms { max-width: 33em; }
+  .lede { max-width: 30em; }
+}
+
+@media (min-width: 1000px) {
+  .hero > .wrap { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); column-gap: 64px; align-items: center; min-height: 800px; padding-block: 104px 72px; }
+  .brand { position: absolute; top: 12px; font-size: 1.5rem; }
+  .brand img { width: 40px; height: 40px; }
+  .when { margin-top: 0; font-size: 1.1875rem; }
+  h1 { margin-top: 10px; font-size: clamp(5rem, 8.2vw, 7.25rem); }
+  .lede { margin-top: 24px; font-size: 1.25rem; }
+  .hero .cta { margin-top: 32px; }
+  .stage { position: static; padding: 0; }
+  .dawn { top: auto; bottom: 0; right: 0; width: clamp(960px, 82%, 1200px); }
+  .dawn img {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 30%, #000 90%, transparent 100%), linear-gradient(90deg, transparent 14%, #000 64%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 30%, #000 90%, transparent 100%), linear-gradient(90deg, transparent 14%, #000 64%);
+    -webkit-mask-composite: source-in; mask-composite: intersect;
+  }
+  .day { width: min(100%, 420px); }
+  .day div { border-radius: 26px; }
+
+  .challenge { padding-block: 104px 112px; }
+  .rules { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 44px; }
+  .rules li { padding: 36px 32px 40px; }
+  .rules li + li { border-top: 0; border-left: 1px solid var(--line); }
+  .rules p { font-size: 1.375rem; }
+  .rules p + p { font-size: 1.0625rem; }
+  .mark { margin-bottom: 24px; }
+  .challenge .ghost { margin-top: 36px; }
+
+  .craving .wrap { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); column-gap: 64px; padding-block: 104px; align-items: center; }
+  .breathe { width: min(100%, 440px); grid-column: 2; grid-row: 1 / span 2; border-radius: 30px; }
+  .craving .words { align-self: end; }
+  .craving .tools { font-size: 1.75rem; max-width: 17em; }
+  .private { align-self: start; margin-top: 0; max-width: 480px; padding-bottom: 0; }
+
+  .close { padding-block: 120px max(420px, 33vw); }
+  .close .dawn { left: 0; right: auto; width: 100%; bottom: -36vw; }
+  .close .dawn img { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 34%); mask-image: linear-gradient(180deg, transparent 0, #000 34%); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 64px; }
+  footer p:first-child { max-width: 44em; }
+  footer p + p { margin-top: -8px; white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta, .ghost { transition: none; }
+  .cta:active, .ghost:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="pitch">
+        <div class="brand"><img src="assets/icon-96.png" alt="" width="40" height="40">Taper</div>
+        <p class="when">New Year Step-Down · Jan 1–31</p>
+        <h1><span>Cut back</span> <span>step by step,</span> <span>then quit.</span></h1>
+        <p class="lede">Taper builds a nicotine step-down plan from your current use, with a daily limit that comes down in steps to zero on a date you pick.</p>
+        <a class="cta" href="https://apps.apple.com/app/apple-store/id6815674117?pt=129505162&amp;ct=meta_ny2027_us&amp;mt=8">Download on the App Store</a>
+        <p class="terms">For adults 18+. The step-down plan requires a subscription. <strong>Taper Annual is $29.99 a year after a <span class="nb">1-week</span> free trial for eligible subscribers, and renews unless cancelled at least 24 hours before it ends.</strong></p>
+      </div>
+      <div class="stage">
+        <picture class="dawn">
+          <source srcset="newyear-dawn.avif" type="image/avif">
+          <img src="newyear-dawn.jpg" width="1052" height="975" alt="">
+        </picture>
+        <figure class="day">
+          <div><img src="newyear-day.jpg" width="444" height="387" alt="A sample day in Taper: 24 puffs left"></div>
+          <div><img src="newyear-next.jpg" width="444" height="92" alt="The next lower limit: 30 puffs, from Sunday"></div>
+          <figcaption>A sample day in Taper</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="challenge">
+    <div class="wrap">
+      <h2>The January challenge</h2>
+      <ul class="rules">
+        <li>
+          <div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p>Stay within every daily limit for 7 days in a row.</p>
+        </li>
+        <li>
+          <div class="mark" aria-hidden="true"><i class="log"></i><i class="off"></i><i class="log"></i><i class="log"></i><i class="off"></i><i class="log"></i><i class="off"></i></div>
+          <p>Log use, a craving or a check-in on at least 4 of those days.</p>
+        </li>
+        <li>
+          <div class="mark" aria-hidden="true"><b>Jan 31</b></div>
+          <p>Finish your first step-down week by Jan 31, 2027.</p>
+          <p>Measuring days don’t count.</p>
+        </li>
+      </ul>
+      <a class="ghost" href="https://apps.apple.com/app/apple-store/id6815674117?pt=129505162&amp;ct=meta_ny2027_us&amp;mt=8&amp;eventid=6837998753">See the challenge on the App Store</a>
+    </div>
+  </section>
+
+  <section class="craving">
+    <div class="wrap">
+      <div class="words">
+        <h2>When a craving hits</h2>
+        <p class="tools">Guided breathing and a 10-minute timer.</p>
+        <p>The craving toolkit and help lines stay free.</p>
+      </div>
+      <figure class="breathe">
+        <img src="newyear-craving.jpg" width="796" height="667" loading="lazy" alt="Guided breathing in Taper">
+      </figure>
+      <div class="private">
+        <p class="big">Your plan and logs stay on your phone.</p>
+        <p>There’s no account.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="wrap">
+      <h2>Cut back <span class="nb">step by step,</span> <span class="nb">then quit.</span></h2>
+      <a class="cta" href="https://apps.apple.com/app/apple-store/id6815674117?pt=129505162&amp;ct=meta_ny2027_us&amp;mt=8">Download on the App Store</a>
+      <p class="terms">For adults 18+. The step-down plan requires a subscription. <strong>Taper Annual is $29.99 a year after a <span class="nb">1-week</span> free trial for eligible subscribers, and renews unless cancelled at least 24 hours before it ends.</strong></p>
+    </div>
+    <picture class="dawn">
+      <source srcset="newyear-dawn.avif" type="image/avif">
+      <img src="newyear-dawn.jpg" width="1052" height="975" loading="lazy" alt="">
+    </picture>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Taper offers general wellness support and is not medical advice. In the US, 1-800-QUIT-NOW is free, and you can call or text 988 any time.</p>
+    <p><a href="privacy.html">Privacy policy</a> · <a href="support.html">Support</a></p>
+  </div>
+</footer>
+</body>
+</html>
